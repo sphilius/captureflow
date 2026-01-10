@@ -1,0 +1,28 @@
+services:
+  secondbrain:
+    build: .
+    container_name: secondbrain-api
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      - LOG_DIR=/app/logs
+    volumes:
+      # Persist logs outside container
+      - ./logs:/app/logs
+    ports:
+      # Health check and manual trigger endpoints
+      - "8000:8000"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      start-period: 10s
+      retries: 3
+    # Resource limits (optional, adjust as needed)
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+        reservations:
+          memory: 256M
