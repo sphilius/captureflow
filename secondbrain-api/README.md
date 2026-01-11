@@ -69,9 +69,17 @@ Post a message to your Slack channel. The bot should reply with a classification
 
 ## API Endpoints
 
+All endpoints are served on port `9147`.
+
 - `GET /health` - Health check
 - `POST /digest/daily` - Manually trigger daily digest
 - `POST /digest/weekly` - Manually trigger weekly review
+
+```bash
+# Examples
+curl http://localhost:9147/health
+curl -X POST http://localhost:9147/digest/daily
+```
 
 ## Architecture
 
@@ -153,6 +161,39 @@ class OllamaProvider(AIProvider):
     provider_name = "ollama"
     # ... implement required methods
 ```
+
+## TODO / Future Improvements
+
+### High Priority
+- [ ] Externalize prompts to config files (YAML/JSON) with `PROMPTS_CONFIG_PATH` env variable for custom overrides
+- [ ] Add rate limiting to prevent API abuse
+- [ ] Implement retry logic with exponential backoff for Notion/AI API failures
+- [ ] Add unit tests for core classification and routing logic
+- [ ] Create a Notion database template that can be duplicated
+
+### Medium Priority
+- [ ] Add Discord adapter for `MessagingPlatform`
+- [ ] Add Telegram adapter for `MessagingPlatform`
+- [ ] Add Ollama/local LLM adapter for `AIProvider`
+- [ ] Implement confidence threshold as configurable setting
+- [ ] Add support for multiple capture channels
+- [ ] Create web UI for viewing/managing captures
+
+### Low Priority / Nice to Have
+- [ ] Add voice message transcription (Slack audio → text → classify)
+- [ ] Implement email forwarding to Slack for capture
+- [ ] Add calendar integration for Admin tasks with due dates
+- [ ] Create mobile-friendly progressive web app
+- [ ] Add support for attachments/images in captures
+- [ ] Implement search across all Notion databases
+- [ ] Add analytics dashboard for capture patterns
+
+### Technical Debt
+- [ ] Add comprehensive error handling for all edge cases
+- [ ] Implement structured logging with correlation IDs
+- [ ] Add OpenTelemetry tracing for debugging
+- [ ] Create integration tests with mock Notion/Slack APIs
+- [ ] Add pre-commit hooks for linting and formatting
 
 ## License
 
