@@ -122,14 +122,6 @@ async def shutdown() -> None:
         logger.info("Shutdown complete")
 
 
-def handle_signal(signum, frame) -> None:
-    """Handle shutdown signals."""
-    if logger:
-        logger.info(f"Received signal {signum}, initiating shutdown...")
-    asyncio.create_task(shutdown())
-    sys.exit(0)
-
-
 # FastAPI app for health checks
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -196,9 +188,16 @@ async def main() -> None:
     logger.info(f"Platform: {settings.messaging_platform}")
     logger.info(f"AI Provider: {settings.ai_provider} ({settings.ai_model})")
 
-    # Register signal handlers
-    signal.signal(signal.SIGINT, handle_signal)
-    signal.signal(signal.SIGTERM, handle_signal)
+    # Check if port is available before starting
+    import socket
+    port = 9147  # Uncommon port for Second Brain API
+    logger.info(f"Health API will be available at http://localhost:{port}")
+    try:
+        with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
+            s.bind(("0.0.0.0", port))
+    except OSError as e:
+        logger.error(f"Port {port} is already in use. Please stop the other service or change the port.")
+        sys.exit(1)
 
     # Run services and API server concurrently
     try:
@@ -212,7 +211,7 @@ async def main() -> None:
         config = uvicorn.Config(
             api,
             host="0.0.0.0",
-            port=8000,
+            port=port,
             log_level="warning",
         )
         server = uvicorn.Server(config)
@@ -223,12 +222,15 @@ async def main() -> None:
             server.serve(),
         )
     except KeyboardInterrupt:
-        logger.info("Interrupted by user")
+        logger.info("Interrupted by user (Ctrl+C)")
+    except asyncio.CancelledError:
+        logger.info("Tasks cancelled, shutting down...")
     except Exception as e:
         logger.error(f"Fatal error: {e}", exc_info=True)
         sys.exit(1)
     finally:
         await shutdown()
+        logger.info("Goodbye!")
 
 
 if __name__ == "__main__":

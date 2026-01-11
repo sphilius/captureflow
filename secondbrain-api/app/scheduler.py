@@ -142,6 +142,7 @@ class DigestScheduler:
 
         except Exception as e:
             logger.error(f"Daily digest failed: {e}", exc_info=True)
+            await self._send_notion_error(e)
 
     async def _run_weekly_review(self) -> None:
         """Execute weekly review job."""
@@ -167,6 +168,36 @@ class DigestScheduler:
 
         except Exception as e:
             logger.error(f"Weekly review failed: {e}", exc_info=True)
+            await self._send_notion_error(e)
+
+    async def _send_notion_error(self, error: Exception) -> None:
+        """Send helpful error message when Notion queries fail."""
+        error_str = str(error).lower()
+
+        # Check if it's a Notion permission/access error
+        if "invalid request url" in error_str or "not found" in error_str or "unauthorized" in error_str:
+            message = (
+                "*Digest Failed: Notion Access Error*\n\n"
+                "I couldn't query your Notion databases. This usually means the integration "
+                "doesn't have access to one or more databases.\n\n"
+                "*To fix this:*\n"
+                "1. Open each database in Notion (People, Projects, Ideas, Admin, Inbox Log)\n"
+                "2. Click the *...* menu in the top right\n"
+                "3. Click *Connections* (or *Add connections*)\n"
+                "4. Search for and add the *secondbrain* integration\n\n"
+                "Do this for all 5 databases, then the next digest should work."
+            )
+        else:
+            message = (
+                f"*Digest Failed*\n\n"
+                f"Error: {error}\n\n"
+                "Check the logs for more details."
+            )
+
+        try:
+            await self.messenger.send_dm(self.user_id, message)
+        except Exception as e:
+            logger.error(f"Failed to send error notification: {e}")
 
     async def trigger_daily_digest(self) -> None:
         """Manually trigger daily digest (for testing)."""

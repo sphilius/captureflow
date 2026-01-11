@@ -5,9 +5,13 @@ import logging
 from datetime import datetime
 from typing import Any, Optional
 
+import httpx
 from notion_client import AsyncClient
 
 from app.core.models import Destination
+
+# Notion API version for direct HTTP calls
+NOTION_VERSION = "2022-06-28"
 
 logger = logging.getLogger(__name__)
 
@@ -40,6 +44,7 @@ class NotionClient:
             inbox_log_db_id: Database ID for Inbox Log.
         """
         self.client = AsyncClient(auth=api_key)
+        self.api_key = api_key  # Store for direct HTTP calls
         self.databases = {
             Destination.PEOPLE: people_db_id,
             Destination.PROJECTS: projects_db_id,
@@ -163,6 +168,8 @@ class NotionClient:
         """
         Query a Notion database.
 
+        Uses direct HTTP since the notion-client SDK removed databases.query.
+
         Args:
             database_id: The database to query.
             filter_obj: Optional filter object.
@@ -174,23 +181,43 @@ class NotionClient:
         """
         try:
             results = []
-            query_params = {
-                "database_id": database_id,
+            body: dict[str, Any] = {
                 "page_size": min(page_size, 100),
             }
             if filter_obj:
-                query_params["filter"] = filter_obj
+                body["filter"] = filter_obj
             if sorts:
-                query_params["sorts"] = sorts
+                body["sorts"] = sorts
 
-            response = await self.client.databases.query(**query_params)
-            results.extend(response.get("results", []))
+            headers = {
+                "Authorization": f"Bearer {self.api_key}",
+                "Notion-Version": NOTION_VERSION,
+                "Content-Type": "application/json",
+            }
 
-            # Handle pagination if needed
-            while response.get("has_more") and len(results) < page_size:
-                query_params["start_cursor"] = response["next_cursor"]
-                response = await self.client.databases.query(**query_params)
-                results.extend(response.get("results", []))
+            async with httpx.AsyncClient() as http:
+                response = await http.post(
+                    f"https://api.notion.com/v1/databases/{database_id}/query",
+                    headers=headers,
+                    json=body,
+                    timeout=30.0,
+                )
+                response.raise_for_status()
+                data = response.json()
+                results.extend(data.get("results", []))
+
+                # Handle pagination if needed
+                while data.get("has_more") and len(results) < page_size:
+                    body["start_cursor"] = data["next_cursor"]
+                    response = await http.post(
+                        f"https://api.notion.com/v1/databases/{database_id}/query",
+                        headers=headers,
+                        json=body,
+                        timeout=30.0,
+                    )
+                    response.raise_for_status()
+                    data = response.json()
+                    results.extend(data.get("results", []))
 
             logger.debug(f"Queried database {database_id}, found {len(results)} results")
             return results[:page_size]
