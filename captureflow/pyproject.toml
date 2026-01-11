@@ -1,5 +1,5 @@
 [project]
-name = "secondbrain-api"
+name = "captureflow"
 version = "1.0.0"
 description = "Self-hosted personal knowledge capture system"
 readme = "README.md"

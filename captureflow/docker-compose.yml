@@ -1,7 +1,7 @@
 services:
-  secondbrain:
+  captureflow:
     build: .
-    container_name: secondbrain-api
+    container_name: captureflow
     restart: unless-stopped
     env_file:
       - .env

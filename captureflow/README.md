@@ -1,15 +1,31 @@
-# Second Brain API
+# CaptureFlow
 
-Self-hosted personal knowledge capture system. Captures thoughts from Slack, classifies them with AI, and files them to Notion.
+Self-hosted personal knowledge capture system. Captures thoughts from Slack (or a messaging platform), classifies them with AI, and files them to Notion. This is an adaptation of the great post from Nate Jones'  "Second Brain" concept [Why every system you've tried has failed + grab the 90-minute guide to one that won't|https://natesnewsletter.substack.com/p/grab-the-system-that-closes-open] with some changes, like replacing Zapier with a Python server to make it extensible, more private-oriented and maintainable.
 
 ## Features
 
 - **Slack capture**: Post a thought, get it automatically classified and filed
-- **AI classification**: Uses Claude or GPT to categorize into People, Projects, Ideas, or Admin
+- **AI classification**: Uses Claude, GPT or your private LLM to categorize into People, Projects, Ideas, or Admin
 - **Notion storage**: Records filed to appropriate databases with extracted metadata
 - **Fix command**: Reply "fix: people" to correct misclassifications
 - **Daily digest**: Morning summary of priorities and follow-ups
 - **Weekly review**: Sunday analysis of patterns and open loops
+
+## Principles
+ This project aims to following the principles Nate lays out in his post
+
+- Principle 1: Reduce the human's job to one reliable behavior.
+- Principle 2: Separate memory from compute from interface.
+- Principle 3: Treat prompts like APIs, not like creative writing.
+- Principle 4: Build trust mechanisms, not just capabilities.
+- Principle 5: Default to safe behavior when uncertain.
+- Principle 6: Make outputs small, frequent, and actionable.
+- Principle 7: Use "next action" as the unit of execution.
+- Principle 8: Prefer routing over organizing.
+- Principle 9: Keep categories and fields painfully small.
+- Principle 10: Design for restart, not perfection.
+- Principle 11: Build one workflow, then attach modules.
+- Principle 12: Optimize for maintainability over cleverness.
 
 ## Quick Start
 

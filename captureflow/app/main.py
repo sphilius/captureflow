@@ -1,5 +1,5 @@
 """
-Second Brain API - Main entry point.
+CaptureFlow - Main entry point.
 
 Starts the Slack Socket Mode handler, scheduler, and health endpoint.
 """
@@ -131,7 +131,7 @@ async def lifespan(app: FastAPI):
 
 
 api = FastAPI(
-    title="Second Brain API",
+    title="CaptureFlow API",
     description="Self-hosted personal knowledge capture system",
     version="1.0.0",
     lifespan=lifespan,
@@ -179,18 +179,18 @@ async def main() -> None:
     setup_logging(
         log_level=settings.log_level,
         log_dir=settings.log_dir,
-        app_name="secondbrain",
+        app_name="captureflow",
     )
 
     global logger
     logger = get_logger(__name__)
-    logger.info("Second Brain API starting...")
+    logger.info("CaptureFlow starting...")
     logger.info(f"Platform: {settings.messaging_platform}")
     logger.info(f"AI Provider: {settings.ai_provider} ({settings.ai_model})")
 
     # Check if port is available before starting
     import socket
-    port = 9147  # Uncommon port for Second Brain API
+    port = 9147  # Uncommon port for CaptureFlow API
     logger.info(f"Health API will be available at http://localhost:{port}")
     try:
         with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:

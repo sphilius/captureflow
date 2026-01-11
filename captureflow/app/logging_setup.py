@@ -17,7 +17,7 @@ from typing import Optional
 def setup_logging(
     log_level: str = "INFO",
     log_dir: str = "./logs",
-    app_name: str = "secondbrain",
+    app_name: str = "captureflow",
 ) -> logging.Logger:
     """
     Initialize logging for the application.

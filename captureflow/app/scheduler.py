@@ -184,7 +184,7 @@ class DigestScheduler:
                 "1. Open each database in Notion (People, Projects, Ideas, Admin, Inbox Log)\n"
                 "2. Click the *...* menu in the top right\n"
                 "3. Click *Connections* (or *Add connections*)\n"
-                "4. Search for and add the *secondbrain* integration\n\n"
+                "4. Search for and add the *captureflow* integration\n\n"
                 "Do this for all 5 databases, then the next digest should work."
             )
         else:
