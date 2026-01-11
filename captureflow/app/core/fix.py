@@ -22,6 +22,7 @@ DESTINATION_KEYWORDS: dict[Destination, list[str]] = {
     Destination.PROJECTS: ["projects", "project"],
     Destination.IDEAS: ["ideas", "idea"],
     Destination.ADMIN: ["admin", "task", "errand", "todo"],
+    Destination.HOWTO: ["howto", "how-to", "how to", "procedure", "instructions"],
 }
 
 
@@ -178,7 +179,7 @@ class FixService:
                 text=(
                     "I couldn't understand that fix command.\n\n"
                     "Try: `fix: this should be people` or `fix: move to projects`\n\n"
-                    "Valid categories: *people*, *projects*, *ideas*, *admin*"
+                    "Valid categories: *people*, *projects*, *ideas*, *admin*, *howto*"
                 ),
             )
         )

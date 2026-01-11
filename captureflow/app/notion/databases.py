@@ -13,6 +13,7 @@ from app.core.models import (
     AdminStatus,
     ClassificationResult,
     Destination,
+    HowToRecord,
     IdeaRecord,
     InboxLogRecord,
     InboxLogStatus,
@@ -119,6 +120,16 @@ class DatabaseService:
                     created=datetime.now(),
                 )
             )
+        elif destination == Destination.HOWTO:
+            return await self.create_howto_record(
+                HowToRecord(
+                    name=data.get("name", "Unnamed"),
+                    steps=data.get("steps"),
+                    tags=data.get("tags", []),
+                    source=data.get("source"),
+                    last_touched=datetime.now(),
+                )
+            )
         else:
             # needs_review - create minimal log entry
             return NotionRecord(
@@ -218,6 +229,29 @@ class DatabaseService:
             id=page["id"],
             url=self._get_page_url(page),
             destination=Destination.ADMIN,
+            name=record.name,
+        )
+
+    async def create_howto_record(self, record: HowToRecord) -> NotionRecord:
+        """Create a record in the HowTo database."""
+        properties = {
+            "Name": self.notion._title_property(record.name),
+            "Steps": self.notion._rich_text_property(record.steps),
+            "Tags": self.notion._multi_select_property(record.tags),
+            "Source": self.notion._rich_text_property(record.source),
+            "Last Touched": self.notion._date_property(record.last_touched),
+        }
+
+        page = await self.notion.create_page(
+            self.notion.databases[Destination.HOWTO],
+            properties,
+        )
+
+        logger.info(f"Created HowTo record: {record.name}")
+        return NotionRecord(
+            id=page["id"],
+            url=self._get_page_url(page),
+            destination=Destination.HOWTO,
             name=record.name,
         )
 

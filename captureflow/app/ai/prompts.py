@@ -21,6 +21,7 @@ INSTRUCTIONS:
    - "projects" - a project, task with multiple steps, ongoing work
    - "ideas" - a thought, insight, concept, something to explore later
    - "admin" - a simple errand, one-off task, something with a due date
+   - "howto" - instructions for doing something, a process, steps to accomplish a task, a recipe or workflow
 
 2. Extract the relevant fields based on category
 
@@ -82,6 +83,18 @@ For ADMIN:
   }}
 }}
 
+For HOWTO:
+{{
+  "destination": "howto",
+  "confidence": 0.85,
+  "data": {{
+    "name": "How to do something",
+    "steps": "1. First step\\n2. Second step\\n3. Third step",
+    "tags": ["tech", "home"],
+    "source": "Who or what taught you this, or empty if not specified"
+  }}
+}}
+
 For UNCLEAR (confidence below 0.6):
 {{
   "destination": "needs_review",
@@ -112,7 +125,10 @@ For "ideas":
 {{"name": "...", "one_liner": "...", "notes": "...", "tags": []}}
 
 For "admin":
-{{"name": "...", "due_date": null, "notes": "..."}}"""
+{{"name": "...", "due_date": null, "notes": "..."}}
+
+For "howto":
+{{"name": "...", "steps": "...", "tags": [], "source": "..."}}"""
 
 DAILY_DIGEST_SYSTEM = """You are a personal productivity assistant. Generate a concise daily digest based on the provided data.
 

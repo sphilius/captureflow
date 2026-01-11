@@ -30,6 +30,7 @@ class NotionClient:
         projects_db_id: str,
         ideas_db_id: str,
         admin_db_id: str,
+        howto_db_id: str,
         inbox_log_db_id: str,
     ):
         """
@@ -41,6 +42,7 @@ class NotionClient:
             projects_db_id: Database ID for Projects.
             ideas_db_id: Database ID for Ideas.
             admin_db_id: Database ID for Admin.
+            howto_db_id: Database ID for HowTo.
             inbox_log_db_id: Database ID for Inbox Log.
         """
         self.client = AsyncClient(auth=api_key)
@@ -50,6 +52,7 @@ class NotionClient:
             Destination.PROJECTS: projects_db_id,
             Destination.IDEAS: ideas_db_id,
             Destination.ADMIN: admin_db_id,
+            Destination.HOWTO: howto_db_id,
             Destination.NEEDS_REVIEW: inbox_log_db_id,  # Goes to inbox log
         }
         self.inbox_log_db_id = inbox_log_db_id

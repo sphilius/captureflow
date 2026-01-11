@@ -38,6 +38,7 @@ class Settings(BaseSettings):
     notion_projects_db_id: str
     notion_ideas_db_id: str
     notion_admin_db_id: str
+    notion_howto_db_id: str
     notion_inbox_log_db_id: str
 
     # === Scheduler ===

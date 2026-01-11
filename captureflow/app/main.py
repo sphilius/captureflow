@@ -41,6 +41,7 @@ def create_notion_client(settings: Settings) -> NotionClient:
         projects_db_id=settings.notion_projects_db_id,
         ideas_db_id=settings.notion_ideas_db_id,
         admin_db_id=settings.notion_admin_db_id,
+        howto_db_id=settings.notion_howto_db_id,
         inbox_log_db_id=settings.notion_inbox_log_db_id,
     )
 

@@ -47,7 +47,7 @@ Self-hosted personal knowledge capture system. Captures thoughts from Slack (or 
 ### 3. Notion Setup
 
 1. Create a Notion integration at https://www.notion.so/my-integrations
-2. Create 5 databases: People, Projects, Ideas, Admin, Inbox Log
+2. Create 6 databases: People, Projects, Ideas, Admin, HowTo, Inbox Log
 3. Share each database with your integration
 4. Copy each database ID from the URL
 
@@ -64,7 +64,7 @@ Required environment variables:
 - `SLACK_CHANNEL_ID`: Channel to monitor
 - `SLACK_USER_ID`: Your user ID (for DMs)
 - `ANTHROPIC_API_KEY` or `OPENAI_API_KEY`
-- `NOTION_API_KEY` and all 5 database IDs
+- `NOTION_API_KEY` and all 6 database IDs
 
 ### 5. Run
 
@@ -144,6 +144,13 @@ Classifier  Notion
 - Status (select): Todo, Done
 - Notes (text)
 - Created (date)
+
+### HowTo
+- Name (title)
+- Steps (text)
+- Tags (multi-select)
+- Source (text)
+- Last Touched (date)
 
 ### Inbox Log
 - Original Text (title)

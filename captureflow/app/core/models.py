@@ -13,6 +13,7 @@ class Destination(str, Enum):
     PROJECTS = "projects"
     IDEAS = "ideas"
     ADMIN = "admin"
+    HOWTO = "howto"
     NEEDS_REVIEW = "needs_review"
 
 
@@ -91,6 +92,16 @@ class AdminRecord:
     status: AdminStatus = AdminStatus.TODO
     notes: Optional[str] = None
     created: Optional[datetime] = None
+
+
+@dataclass
+class HowToRecord:
+    """Data for a HowTo database record."""
+    name: str
+    steps: Optional[str] = None
+    tags: list[str] = field(default_factory=list)
+    source: Optional[str] = None
+    last_touched: Optional[datetime] = None
 
 
 @dataclass
